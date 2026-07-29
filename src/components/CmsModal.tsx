@@ -131,7 +131,11 @@ export const CmsModal: React.FC<CmsModalProps> = ({
       }
     } catch (err: any) {
       if (err.code !== 'auth/popup-closed-by-user') {
-        setAuthError('Gagal memverifikasi akun Google. Silakan coba lagi.');
+        if (err.code === 'auth/unauthorized-domain') {
+          setAuthError('Domain (digilapak.netlify.app) belum ditambahkan ke Authorized Domains di Firebase Console (Authentication > Settings > Authorized domains).');
+        } else {
+          setAuthError(`Gagal memverifikasi akun Google (${err.code || err.message}). Silakan coba lagi.`);
+        }
       }
     } finally {
       setIsAuthenticating(false);
@@ -163,8 +167,10 @@ export const CmsModal: React.FC<CmsModalProps> = ({
           } catch (gErr: any) {
             if (gErr.code === 'auth/popup-closed-by-user') {
               setAuthError('Verifikasi akun Google Pemilik dibatalkan. Verifikasi pemilik diperlukan untuk masuk.');
+            } else if (gErr.code === 'auth/unauthorized-domain') {
+              setAuthError('Domain (digilapak.netlify.app) belum terotorisasi. Tambahkan domain ini di Firebase Console > Authentication > Settings > Authorized domains.');
             } else {
-              setAuthError('Kata sandi benar, namun verifikasi Akun Google Pemilik gagal.');
+              setAuthError(`Kata sandi benar, namun verifikasi Akun Google Pemilik gagal (${gErr.code || gErr.message}).`);
             }
             return;
           }
