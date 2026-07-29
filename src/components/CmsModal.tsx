@@ -132,7 +132,7 @@ export const CmsModal: React.FC<CmsModalProps> = ({
     } catch (err: any) {
       if (err.code !== 'auth/popup-closed-by-user') {
         if (err.code === 'auth/unauthorized-domain') {
-          setAuthError('Login Google popup dibatasi oleh domain terotorisasi. Silakan gunakan Login Kata Sandi CMS di bawah untuk masuk di Netlify.');
+          setAuthError('Login Google tidak tersedia di domain ini. Silakan masuk menggunakan Kata Sandi CMS.');
         } else {
           setAuthError(`Gagal memverifikasi akun Google (${err.code || err.message}). Silakan gunakan Kata Sandi CMS.`);
         }
