@@ -132,9 +132,9 @@ export const CmsModal: React.FC<CmsModalProps> = ({
     } catch (err: any) {
       if (err.code !== 'auth/popup-closed-by-user') {
         if (err.code === 'auth/unauthorized-domain') {
-          setAuthError('Domain (digilapak.netlify.app) belum ditambahkan ke Authorized Domains di Firebase Console (Authentication > Settings > Authorized domains).');
+          setAuthError('Login Google popup dibatasi oleh domain terotorisasi. Silakan gunakan Login Kata Sandi CMS di bawah untuk masuk di Netlify.');
         } else {
-          setAuthError(`Gagal memverifikasi akun Google (${err.code || err.message}). Silakan coba lagi.`);
+          setAuthError(`Gagal memverifikasi akun Google (${err.code || err.message}). Silakan gunakan Kata Sandi CMS.`);
         }
       }
     } finally {
@@ -156,40 +156,18 @@ export const CmsModal: React.FC<CmsModalProps> = ({
       const inputHash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 
       if (inputHash === CMS_PASS_HASH) {
-        const allowedOwnerEmail = 'restuagilpurnomoadi60@gmail.com';
-        let currentEmail = auth.currentUser?.email?.toLowerCase() || '';
+        // Ensure Firebase session for database operations
+        await loginAdminSession();
 
-        // If not authenticated with owner Google account, verify via Google Sign-In popup
-        if (currentEmail !== allowedOwnerEmail) {
-          try {
-            const googleRes = await loginWithGoogle();
-            currentEmail = googleRes.user?.email?.toLowerCase() || '';
-          } catch (gErr: any) {
-            if (gErr.code === 'auth/popup-closed-by-user') {
-              setAuthError('Verifikasi akun Google Pemilik dibatalkan. Verifikasi pemilik diperlukan untuk masuk.');
-            } else if (gErr.code === 'auth/unauthorized-domain') {
-              setAuthError('Domain (digilapak.netlify.app) belum terotorisasi. Tambahkan domain ini di Firebase Console > Authentication > Settings > Authorized domains.');
-            } else {
-              setAuthError(`Kata sandi benar, namun verifikasi Akun Google Pemilik gagal (${gErr.code || gErr.message}).`);
-            }
-            return;
-          }
-        }
-
-        if (currentEmail === allowedOwnerEmail) {
-          setIsAuthenticated(true);
-          sessionStorage.setItem('cms_authenticated', 'true');
-          showToast('Kata sandi & Identitas Pemilik diverifikasi. Selamat datang!');
-          setPasswordInput('');
-        } else {
-          await logoutFirebase();
-          setAuthError(`Akses Ditolak! Akun Google (${currentEmail || 'Tidak dikenal'}) bukan email terdaftar pemilik CMS.`);
-        }
+        setIsAuthenticated(true);
+        sessionStorage.setItem('cms_authenticated', 'true');
+        showToast('Kata sandi CMS diverifikasi. Selamat datang!');
+        setPasswordInput('');
       } else {
         setAuthError('Kata sandi CMS salah! Silakan periksa kembali.');
       }
     } catch (err) {
-      setAuthError('Terjadi kesalahan saat memproses verifikasi.');
+      setAuthError('Terjadi kesalahan saat memproses verifikasi kata sandi.');
     } finally {
       setIsAuthenticating(false);
     }
