@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "templates": {
+      "title": "Templates",
+      "description": "Katalog template produk Canva",
+      "fields": {
+        "id": { "type": "string", "description": "Template ID" },
+        "title": { "type": "string", "description": "Judul template" },
+        "slug": { "type": "string", "description": "Slug URL" },
+        "summary": { "type": "string", "description": "Ringkasan" },
+        "description": { "type": "string", "description": "Deskripsi lengkap" },
+        "categoryId": { "type": "string", "description": "Category ID" },
+        "format": { "type": "string", "description": "Format template" },
+        "price": { "type": "number", "description": "Harga jual" },
+        "originalPrice": { "type": "number", "description": "Harga coret" },
+        "rating": { "type": "number", "description": "Rating" },
+        "reviewCount": { "type": "number", "description": "Jumlah ulasan" },
+        "salesCount": { "type": "number", "description": "Jumlah penjualan" },
+        "thumbnail": { "type": "string", "description": "Thumbnail image URL" },
+        "isPublished": { "type": "boolean", "description": "Status publikasi" }
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Kategori template",
+      "fields": {
+        "id": { "type": "string", "description": "Category ID" },
+        "name": { "type": "string", "description": "Nama kategori" },
+        "slug": { "type": "string", "description": "Slug" },
+        "description": { "type": "string", "description": "Deskripsi" }
+      }
+    },
+    "seoConfig": {
+      "title": "SeoConfig",
+      "description": "Pengaturan SEO dan Kontak Toko",
+      "fields": {
+        "siteTitle": { "type": "string", "description": "Meta title" },
+        "siteDescription": { "type": "string", "description": "Meta description" },
+        "whatsappNumber": { "type": "string", "description": "Nomor WhatsApp" }
+      }
+    },
+    "messages": {
+      "title": "Messages",
+      "description": "Pesan kontak dari pembeli",
+      "fields": {
+        "id": { "type": "string", "description": "Message ID" },
+        "senderName": { "type": "string", "description": "Nama pengirim" },
+        "email": { "type": "string", "description": "Email pengirim" },
+        "whatsapp": { "type": "string", "description": "Nomor WhatsApp" },
+        "subject": { "type": "string", "description": "Subjek" },
+        "message": { "type": "string", "description": "Pesan" },
+        "status": { "type": "string", "description": "Status pesan" },
+        "createdAt": { "type": "string", "description": "Waktu kirim" }
+      }
+    }
+  }
+}

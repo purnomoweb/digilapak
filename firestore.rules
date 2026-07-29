@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default deny catch-all for all unspecified collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // 1. Templates Catalog
+    match /templates/{templateId} {
+      allow read: if true;
+      allow create, update, delete: if isValidId(templateId);
+    }
+
+    // 2. Product Categories
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isValidId(categoryId);
+    }
+
+    // 3. SEO & Store Metadata
+    match /seoConfig/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isValidId(docId);
+    }
+
+    // 4. Customer Contact Messages
+    match /messages/{messageId} {
+      allow create: if isValidId(messageId) &&
+                    request.resource.data.keys().hasAll(['id', 'senderName', 'message']) &&
+                    request.resource.data.id == messageId;
+      allow read, update, delete: if true;
+    }
+  }
+}
+
+
